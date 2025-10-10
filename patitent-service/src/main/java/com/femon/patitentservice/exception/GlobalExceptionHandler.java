@@ -36,5 +36,16 @@ public class GlobalExceptionHandler {
     }
 
 
+    @ExceptionHandler(PatientNotFountException.class)
+    public ResponseEntity<Map<String,String>> patientNotfoundException(PatientNotFountException ex){
+
+        log.warn("Patient Not found {}", ex.getMessage());
+        Map<String,String> errors = new HashMap<>();
+        errors.put("message", "Patient Not Found");
+        return  ResponseEntity.badRequest().body(errors);
+
+    }
+
+
 
 }
